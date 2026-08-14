@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteca de Stephany</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Para leer Word .docx -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js"></script>
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">S</div>
+            <div>
+                <h2>Biblioteca</h2>
+                <span>Mis historias</span>
+            </div>
+        </div>
+
+        <nav>
+
+            <button class="nav-btn active" data-page="inicio">
+                <span>⌂</span>
+                Inicio
+            </button>
+
+            <button class="nav-btn" data-page="crear">
+                <span>＋</span>
+                Crear libro
+            </button>
+
+            <button class="nav-btn" data-page="editar">
+                <span>✎</span>
+                Editar libro
+            </button>
+
+            <button class="nav-btn" data-page="ver">
+                <span>▣</span>
+                Ver libros
+            </button>
+
+            <button class="nav-btn" data-page="favoritos">
+                <span>★</span>
+                Favoritos
+            </button>
+
+            <button class="nav-btn" data-page="ingresar">
+                <span>⇧</span>
+                Ingresar libro
+            </button>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="author-card">
+                <div class="avatar">S</div>
+                <div>
+                    <strong id="sidebarUser">Stephany</strong>
+                    <small>Autora</small>
+                </div>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- CONTENIDO -->
+    <main class="main">
+
+        <header class="topbar">
+
+            <div>
+                <span class="welcome-small">BIENVENIDA A TU BIBLIOTECA</span>
+                <h1 id="pageTitle">Mis libros</h1>
+            </div>
+
+            <div class="top-actions">
+                <button class="theme-button" id="themeButton">
+                    🎨
+                </button>
+
+                <button class="user-button" id="userButton">
+                    <span class="mini-avatar">S</span>
+                    <span id="topUser">Stephany</span>
+                </button>
+            </div>
+
+        </header>
+
+
+        <!-- ================= INICIO ================= -->
+
+        <section class="page active" id="page-inicio">
+
+            <div class="hero">
+
+                <div class="hero-text">
+
+                    <span class="eyebrow">TU ESPACIO PARA ESCRIBIR</span>
+
+                    <h2>
+                        Cada historia merece
+                        <em>ser leída.</em>
+                    </h2>
+
+                    <p>
+                        Crea, guarda, edita y comparte tus libros
+                        desde una biblioteca digital creada especialmente
+                        para tus historias.
+                    </p>
+
+                    <div class="hero-buttons">
+
+                        <button class="primary-btn" onclick="goToPage('crear')">
+                            ＋ Crear nuevo libro
+                        </button>
+
+                        <button class="secondary-btn" onclick="goToPage('ver')">
+                            Ver biblioteca
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="hero-decoration">
+                    <div class="book-illustration">
+                        <div class="book-cover">
+                            <span>✦</span>
+                            <strong>Tu<br>Historia</strong>
+                            <small>Una historia que merece ser contada</small>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="section-title">
+                <div>
+                    <span class="eyebrow">BIBLIOTECA</span>
+                    <h2>Mis libros</h2>
+                </div>
+
+                <button class="text-button" onclick="goToPage('ver')">
+                    Ver todos →
+                </button>
+            </div>
+
+            <div class="books-grid" id="homeBooks"></div>
+
+        </section>
+
+
+        <!-- ================= CREAR ================= -->
+
+        <section class="page" id="page-crear">
+
+            <div class="form-header">
+                <span class="eyebrow">NUEVA HISTORIA</span>
+                <h2>Crear un libro</h2>
+                <p>Comienza creando la portada y la información principal de tu historia.</p>
+            </div>
+
+            <div class="form-card">
+
+                <div class="form-grid">
+
+                    <div class="form-group full">
+                        <label>Título del libro</label>
+                        <input type="text" id="bookTitle" placeholder="Ej. ¿Cuánto hay que pagar para ser feliz?">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Autora / Autor</label>
+                        <input type="text" id="bookAuthor" placeholder="Nombre de la autora">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Color de portada</label>
+                        <input type="color" id="bookColor" value="#6c5ce7">
+                    </div>
+
+                    <div class="form-group full">
+                        <label>Sinopsis</label>
+                        <textarea id="bookSynopsis" placeholder="Escribe una breve descripción de tu libro..."></textarea>
+                    </div>
+
+                    <div class="form-group full">
+                        <label>Frase principal</label>
+                        <input type="text" id="bookQuote" placeholder="Una frase que represente tu historia...">
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+                    <button class="secondary-btn" onclick="clearBookForm()">
+                        Cancelar
+                    </button>
+
+                    <button class="primary-btn" onclick="createBook()">
+                        Crear libro →
+                    </button>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= EDITAR ================= -->
+
+        <section class="page" id="page-editar">
+
+            <div class="form-header">
+                <span class="eyebrow">EDITOR</span>
+                <h2>Editar libro</h2>
+                <p>Selecciona un libro y modifica sus capítulos.</p>
+            </div>
+
+            <div class="editor-layout">
+
+                <div class="editor-sidebar">
+
+                    <label>Seleccionar libro</label>
+
+                    <select id="editBookSelect" onchange="loadEditor()">
+                        <option value="">Selecciona un libro...</option>
+                    </select>
+
+                    <div id="chapterList"></div>
+
+                    <button class="add-chapter-btn" onclick="addChapter()">
+                        ＋ Nuevo capítulo
+                    </button>
+
+                </div>
+
+                <div class="chapter-editor" id="chapterEditor">
+
+                    <div class="empty-editor">
+                        <span>📖</span>
+                        <h3>Selecciona un capítulo</h3>
+                        <p>Selecciona un libro y un capítulo para comenzar a editar.</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= VER LIBROS ================= -->
+
+        <section class="page" id="page-ver">
+
+            <div class="form-header">
+
+                <div>
+                    <span class="eyebrow">BIBLIOTECA</span>
+                    <h2>Todos los libros</h2>
+                    <p>Explora las historias disponibles.</p>
+                </div>
+
+                <div class="search-box">
+                    🔎
+                    <input type="text" id="searchBooks" placeholder="Buscar libro..." oninput="renderAllBooks()">
+                </div>
+
+            </div>
+
+            <div class="books-grid large" id="allBooks"></div>
+
+        </section>
+
+
+        <!-- ================= FAVORITOS ================= -->
+
+        <section class="page" id="page-favoritos">
+
+            <div class="form-header">
+                <span class="eyebrow">MIS FAVORITOS</span>
+                <h2>Libros favoritos</h2>
+                <p>Las historias que decidiste guardar.</p>
+            </div>
+
+            <div class="books-grid large" id="favoriteBooks"></div>
+
+        </section>
+
+
+        <!-- ================= INGRESAR ================= -->
+
+        <section class="page" id="page-ingresar">
+
+            <div class="form-header">
+                <span class="eyebrow">IMPORTAR</span>
+                <h2>Ingresar libro</h2>
+                <p>Importa una historia que tengas guardada en tu computadora.</p>
+            </div>
+
+            <div class="upload-card">
+
+                <div class="upload-icon">↑</div>
+
+                <h3>Sube tu libro</h3>
+
+                <p>
+                    Puedes ingresar archivos PDF, Word o TXT.
+                </p>
+
+                <label class="upload-button">
+
+                    Seleccionar archivo
+
+                    <input
+                        type="file"
+                        id="bookFile"
+                        accept=".pdf,.docx,.txt"
+                        hidden
+                        onchange="importBook(event)"
+                    >
+
+                </label>
+
+                <div class="supported">
+                    PDF · DOCX · TXT
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- ================= MODAL LECTOR ================= -->
+
+<div class="modal" id="readerModal">
+
+    <div class="reader-container">
+
+        <div class="reader-toolbar">
+
+            <button onclick="closeReader()">←</button>
+
+            <div>
+                <strong id="readerTitle">Libro</strong>
+                <small id="readerAuthor"></small>
+            </div>
+
+            <div class="reader-actions">
+
+                <button onclick="changeFontSize(-1)">A−</button>
+                <button onclick="changeFontSize(1)">A+</button>
+                <button onclick="shareCurrentBook()">↗ Compartir</button>
+                <button onclick="closeReader()">✕</button>
+
+            </div>
+
+        </div>
+
+        <div class="reader-content" id="readerContent"></div>
+
+    </div>
+
+</div>
+
+
+<!-- ================= MODAL USUARIO ================= -->
+
+<div class="small-modal" id="userModal">
+
+    <div class="small-modal-content">
+
+        <button class="close-modal" onclick="closeUserModal()">×</button>
+
+        <span class="eyebrow">PERFIL</span>
+
+        <h2>¿Cómo quieres aparecer?</h2>
+
+        <p>Ingresa el nombre que aparecerá en tu biblioteca.</p>
+
+        <input type="text" id="userNameInput" placeholder="Tu nombre">
+
+        <button class="primary-btn" onclick="saveUserName()">
+            Guardar nombre
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- ================= MODAL COLOR ================= -->
+
+<div class="small-modal" id="themeModal">
+
+    <div class="small-modal-content">
+
+        <button class="close-modal" onclick="closeThemeModal()">×</button>
+
+        <span class="eyebrow">PERSONALIZACIÓN</span>
+
+        <h2>Elige tu ambiente</h2>
+
+        <p>Selecciona el color que quieres utilizar en tu biblioteca.</p>
+
+        <div class="color-options">
+
+            <button style="background:#6c5ce7" onclick="setTheme('#6c5ce7')"></button>
+            <button style="background:#8e6b56" onclick="setTheme('#8e6b56')"></button>
+            <button style="background:#b76e79" onclick="setTheme('#b76e79')"></button>
+            <button style="background:#3c756b" onclick="setTheme('#3c756b')"></button>
+            <button style="background:#273c75" onclick="setTheme('#273c75')"></button>
+            <button style="background:#b8860b" onclick="setTheme('#b8860b')"></button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
